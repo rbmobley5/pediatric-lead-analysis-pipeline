@@ -1,5 +1,10 @@
-.Rproj.user
+# Ignore R-specific files
 .Rhistory
 .RData
-.Ruserdata
+.Rproj.user/
+
+# Ignore large NHANES data and local output
+data/*.XPT
+data/*.csv
+*.html
 .positai
