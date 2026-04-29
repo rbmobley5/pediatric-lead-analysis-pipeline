@@ -1,0 +1,25 @@
+NHANES PEDIATRIC LEAD ANALYSIS
+Weighted Mean Result:
+              mean     SE
+blood_lead 0.52287 0.0168
+
+Weighted GLM: Blood Lead ~ Age (6-17)
+
+Call:
+svyglm(formula = blood_lead ~ age, design = nhanes_design)
+
+Survey design:
+svydesign(id = ~psu, strata = ~strata, weights = ~weight, data = nhanes_data, 
+    nest = TRUE)
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  0.691134   0.057945  11.928 1.01e-08 ***
+age         -0.014203   0.004908  -2.894   0.0118 *  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+(Dispersion parameter for gaussian family taken to be 0.1865993)
+
+Number of Fisher Scoring iterations: 2
+

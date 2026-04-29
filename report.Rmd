@@ -1,0 +1,50 @@
+---
+title: "Pediatric Lead Exposure: A Population-Based Analysis"
+author: "Robert B. Mobley, PhD"
+date: "`r Sys.Date()`"
+output: 
+  html_document:
+    toc: true
+    toc_float: true
+    theme: cosmo
+    highlight: tango
+---
+
+```{r setup, include=FALSE}
+if(file.exists("scripts/01_nhanes_lead_analysis.R")) source("scripts/01_nhanes_lead_analysis.R")
+if(file.exists("scripts/02_lead_dag.R")) source("scripts/02_lead_dag.R")
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+```
+
+## Executive Summary
+This project evaluates blood lead levels (BLL) in U.S. children (ages 6–17) using data from the **2017–2018 NHANES cycle**. By implementing a reproducible analytical pipeline, this report demonstrates the integration of complex survey modeling with causal inference frameworks to monitor environmental neurotoxicant exposure in pediatric populations.
+
+## Methodology
+
+### Causal Framework
+Prior to statistical modeling, a **Directed Acyclic Graph (DAG)** was developed to identify potential confounding paths between developmental age and lead burden. 
+
+<center>
+![Causal Logic: Environmental Lead Exposure](output/lead_dag.png){width=70%}
+</center>
+
+### Statistical Approach
+In accordance with federal research standards for multi-stage sampling:
+* **Survey Design:** Accounted for probability weights (`WTMEC2YR`), strata (`SDMVSTRA`), and primary sampling units (`SDMVPSU`).
+* **Variance Estimation:** Applied **Taylor Series Linearization**.
+* **Modeling:** Weighted Generalized Linear Model (GLM).
+
+## Results
+
+### Population-Weighted Distribution
+```{r distribution_plot, out.width="80%", fig.align='center'}
+if(file.exists("output/pb_distribution_plot.png")) knitr::include_graphics("output/pb_distribution_plot.png")
+```
+
+### Age-Dependent Trends
+```{r age_plot, out.width="80%", fig.align='center'}
+if(file.exists("output/pb_age_plot.png")) knitr::include_graphics("output/pb_age_plot.png")
+```
+
+## Discussion & Clinical Significance
+These findings underscore the necessity of environmental surveillance in pediatric health. Leveraging reproducible workflows to translate high-volume survey data into actionable insights ensures that resulting metrics are robust enough to inform clinical protocol and public health policy.
